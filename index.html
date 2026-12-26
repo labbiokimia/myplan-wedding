@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MyPlan Wedding - Soft Botanical Journal</title>
-  <meta name="claude:search" content="Aplikasi perencana pernikahan berbahasa Indonesia dengan hitung mundur, checklist lamaran, KUA, pengajian, resepsi, honeymoon, dan anggaran. Tampilan cat air botanical blush dan emas. Nama lain: wedding planner.">
+  <meta name="claude:search" content="Aplikasi perencana pernikahan berbahasa Indonesia dengan hitung mundur, checklist lamaran, KUA, pengajian, resepsi, honeymoon, dan anggaran. List seserahan dan semua daftar bisa ditambah, diedit, dan dihapus. Tampilan cat air botanical blush dan emas. Nama lain: wedding planner.">
   <meta name="theme-color" content="#faf5ee">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=Playfair+Display:wght@400..600&display=swap" rel="stylesheet">
   <style>
@@ -65,9 +65,9 @@
     .star { width: 1.7rem; height: 1.7rem; }
 
     /* Lima kategori */
-    .cat-row { display: grid; grid-template-columns: repeat(5, 9.55rem); margin: 0 -1.2rem 2.15rem; }
-    .cat { font-size: 1.54rem; line-height: 2rem; text-align: center; }
-    .circle { position: relative; display: grid; place-items: center; width: 7.2rem; height: 7.2rem; margin: 0 auto .65rem; border-radius: 50%; color: var(--brown); border: .1rem solid rgba(255,255,255,.9); background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.8), rgba(255,255,255,.25) 80%), var(--c); box-shadow: 0 .3rem .7rem rgba(150,105,95,.22); }
+    .cat-row { display: grid; grid-template-columns: repeat(6, 8.05rem); margin: 0 -1.5rem 2.15rem; }
+    .cat { font-size: 1.42rem; line-height: 2rem; text-align: center; }
+    .circle { position: relative; display: grid; place-items: center; width: 6.9rem; height: 6.9rem; margin: .15rem auto .8rem; border-radius: 50%; color: var(--brown); border: .1rem solid rgba(255,255,255,.9); background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.8), rgba(255,255,255,.25) 80%), var(--c); box-shadow: 0 .3rem .7rem rgba(150,105,95,.22); }
     .circle::before { content: ""; position: absolute; inset: .42rem; border-radius: 50%; border: .12rem solid #d2b17c; }
     .circle .i { width: 3.7rem; height: 3.7rem; stroke-width: .85; }
     .sp { position: absolute; width: 2.9rem; height: 2.9rem; fill: #f6e8d2; stroke: #cfae7d; stroke-width: 2.3; }
@@ -113,14 +113,31 @@
     .status-badge { height: 3.2rem; padding: 0 1.3rem; border-radius: 9rem; border: .12rem solid #d8c6ae; background: #f7efe6; font-size: 1.4rem; }
     .status-badge.lunas { background: #e3eee1; border-color: #a3b9a0; color: #3d5642; }
     .status-badge.dp { background: #fcf0d2; border-color: #dfc378; color: #735813; }
-    .del-btn { width: 3.4rem; height: 3.2rem; vertical-align: middle; color: #b46a62; }
-    .del-btn .i { width: 1.9rem; height: 1.9rem; }
     .form-group { margin-bottom: 1.4rem; min-width: 0; flex: 1; }
     .form-group label { display: block; margin-bottom: .5rem; font-size: 1.5rem; color: var(--muted); }
     .form-group input, .form-group select { width: 100%; height: 5rem; padding: 0 1.3rem; border: .12rem solid #d8c6ae; border-radius: 1.2rem; background: rgba(255,255,255,.8); font: max(16px, 1.65rem) Inter, sans-serif; color: var(--ink); }
     .quick-row { display: flex; gap: 1.2rem; }
     .btn { width: 100%; height: 5.2rem; border-radius: 9rem; background: linear-gradient(90deg, #a07b47, #b38d58); color: #fff; font-size: 1.7rem; font-weight: 540; }
     .btn.secondary { margin-top: 1.1rem; background: none; border: .12rem solid #cdb391; color: var(--brown); }
+    .li { display: flex; align-items: center; }
+    .li > .check-row, .li > .time-row { flex: 1; min-width: 0; }
+    .li + .li:not(.plain) { border-top: .1rem dashed #dfc9aa; }
+    .li span, .budget-item strong, .budget-item small { overflow-wrap: anywhere; }
+    .act { flex: none; width: 4.2rem; height: 4.6rem; display: grid; place-items: center; color: var(--line); }
+    .act .i { width: 2rem; height: 2rem; }
+    .act.del { color: #b46a62; margin-right: -1rem; }
+    .add { display: flex; align-items: center; justify-content: center; gap: .7rem; width: 100%; height: 4.8rem; margin-top: 1rem; border: .12rem dashed #cdb391; border-radius: 1.2rem; font-size: 1.6rem; font-weight: 540; color: var(--brown); }
+    .add .i { width: 1.9rem; height: 1.9rem; stroke-width: 1.8; }
+    .empty { padding: .6rem 0; font-size: 1.6rem; color: var(--muted); }
+    .budget-right { display: grid; grid-template-columns: auto auto auto; justify-content: end; align-items: center; }
+    .budget-right .budget-amount { grid-column: 1 / -1; margin: 0; padding-right: .2rem; }
+    .budget-right .act { width: 3.9rem; height: 4rem; }
+    #sheet { position: absolute; inset: 0; z-index: 4; display: flex; align-items: flex-end; background: rgba(74,55,42,.42); }
+    #sheet form { width: 100%; max-height: 92%; overflow: auto; padding: 2.4rem 2.4rem 2.8rem; border-radius: 2.4rem 2.4rem 0 0; background: #fffaf6; }
+    #sheet h2 { margin-bottom: 1.6rem; font: 500 2.4rem/1.2 'Playfair Display', serif; color: var(--brown); }
+    #sheet .err { min-height: 2rem; margin-bottom: .6rem; font-size: 1.45rem; color: #a1483f; }
+    #sheet .btns { display: flex; gap: 1.2rem; }
+    #sheet .btns .btn { margin: 0; }
     #toast { position: absolute; z-index: 5; left: 50%; bottom: 10.4rem; transform: translate(-50%, 2rem); display: flex; gap: 1.4rem; width: max-content; max-width: 90%; padding: 1.2rem 1.8rem; border-radius: 1.4rem; background: #4a372a; color: #fff; font-size: 1.55rem; opacity: 0; visibility: hidden; transition: .2s; }
     #toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
     #toast button { color: #f3d9a6; font-weight: 600; }
@@ -148,7 +165,7 @@
   </style>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="15.2" r="7.4"/><circle cx="12" cy="15.2" r="5.7"/><path d="M8.3 4.3 10 2h4l1.7 2.3L12 8.4zM8.3 4.3h7.4M10 2l2 6.2L14 2"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M18.3 15.5V21a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h10.5l3.8 3.8v2.4M14.5 2v3.8h3.8M6 8.6h7M6 11.4h6M6 14.2h4M6 19c1.5-2.6 2.3-2.6 2.2-1.200s1.300.7 2-.2 1.300 1 3 .5M13.500 17.500l1-3.200 6-6.300 1.900 1.700-5.800 6.400z"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5.500C9.500 3.800 6.300 3.600 3.200 4v14c3.100-.4 6.300-.2 8.800 1.600 2.500-1.800 5.700-2 8.800-1.600V4c-3.100-.4-6.300-.2-8.800 1.500zM12 5.500v14M3.200 6H1.200v14.400h9.300l1.500.8 1.500-.8h9.300V6h-2"/></symbol><symbol id="i-bank" viewBox="0 0 24 24"><path d="M12 1.800 22 7.300v1.500H2V7.300zM3.300 8.800v1.500h17.400V8.800M4.500 10.300v8.200M7 10.300v8.200M9.500 10.300v8.200M14.500 10.300v8.200M17 10.300v8.200M19.500 10.300v8.200M3.300 18.500h17.400v1.700H3.300zM2 20.200h20V22H2z"/></symbol><symbol id="i-plane" viewBox="0 0 24 24"><path d="M21.700 2.300c-1.100-1.100-2.800-.7-3.900.4l-4 4L4.300 4.400 2.500 6.200l7.700 4.200-4 4.200-3-.4-1.400 1.400 3.700 2.200 2.600 4 1.300-1.300-.3-3.300 4.200-4 4.200 7.700 1.800-1.800-2.200-9.500 4-4c1.100-1 1.600-2.300.6-3.300z"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path fill="#f1dcc0" d="M9 7C4.500 10 2.500 14 2.800 17.500 3 20.500 5 22 8 22h8c3 0 5-1.500 5.200-4.500.3-3.500-1.700-7.500-6.200-10.500z"/><path fill="#f1dcc0" d="M9 7 7.300 3l2.600.8L12 2.500l2.100 1.300 2.600-.8L15 7z"/><path d="M14 12.300c-.4-.7-1.100-1-2-1-1.200 0-2.100.6-2.100 1.700 0 2.500 4.300 1.200 4.300 3.700 0 1.100-1 1.700-2.200 1.700-1.100 0-1.900-.4-2.300-1.200M12 10v9.700"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="2.500" y="3.800" width="19" height="18.200" rx="3"/><path d="M2.500 8.800h19M7 1.800v4M17 1.800v4"/><path stroke-width="1.900" d="M12 13h.01M15.500 13h.01M8.500 13h.01M8.500 17h.01M12 17h.01"/></symbol><symbol id="i-wand" viewBox="0 0 24 24"><path d="m2.300 19.800 13.500-15 3.200 3-13.500 15zM12.800 8.100l3.200 3M14.300 6.500l3.200 3"/><path fill="currentColor" stroke="none" d="m6 3 .9 2.600 2.600.9-2.600.9L6 10l-.9-2.600-2.600-.9 2.600-.9zM19.500 14.500l.8 2.200 2.200.8-2.200.8-.8 2.200-.8-2.200-2.200-.8 2.200-.8z"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><rect x="3.500" y="3.800" width="17" height="18.200" rx="2.500"/><path d="M7 1.800v4M10.300 1.800v4M13.700 1.800v4M17 1.800v4M7.500 10h9M7.500 13.500h9M7.500 17h5"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path fill="currentColor" stroke-linejoin="round" d="M12 2 1.500 11.200h2.600V21a1 1 0 0 0 1 1h13.800a1 1 0 0 0 1-1v-9.800h2.600zM9.700 15h4.600v4.800H9.700z" fill-rule="evenodd"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><rect x="2.500" y="3.800" width="19" height="18.200" rx="2.500"/><path d="M2.500 8.800h19M7 1.800v4M17 1.800v4M8.300 15.200l2.700 2.600 5-5.200"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.300"/><path d="M15 8.700c-.5-1.200-1.600-1.800-3-1.800-1.700 0-3 .9-3 2.500 0 3.500 6.200 1.700 6.200 5.200 0 1.600-1.400 2.500-3.200 2.500-1.500 0-2.800-.7-3.300-2M12 5v14"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><rect x="1.800" y="7.300" width="20.400" height="4.300" rx=".8"/><path d="M3.400 11.600V21a1 1 0 0 0 1 1h15.200a1 1 0 0 0 1-1v-9.400M12 7.300V22M12 7.300C9 7.300 6 6 6.500 3.800 7 1.500 11 1.800 12 7.300c1-5.500 5-5.800 5.500-3.500C18 6 15 7.300 12 7.300z"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.700"/><path d="M10 1.800h4l.7 3 2 1.200 3-1 2 3.500-2.300 2.100v2.800l2.300 2.100-2 3.500-3-1-2 1.200-.7 3h-4l-.7-3-2-1.200-3 1-2-3.500 2.300-2.100v-2.800L2.300 8.500l2-3.500 3 1 2-1.200z"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21.500h18M5.500 18v-6M12 18V4M18.500 18V9"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21.500h4M8.700 15.500C6.800 14.200 5.700 12 5.700 9.500a6.300 6.300 0 0 1 12.600 0c0 2.500-1.100 4.700-3 6z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2.500"/></symbol><symbol id="i-case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2.500"/><path d="M8 7V3.500h8V7M7 7v14M17 7v14"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4.500 7.500 12l7.500 7.500"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3.500 6h17M9 6V3h6v3M5.500 6l1 15.500h11l1-15.500M10 10.500v7M14 10.500v7"/></symbol><symbol id="sprig" viewBox="0 0 90 90"><path d="M8.0 74.0Q12.0 32.0 74.0 10.0Q12.0 32.0 8.0 74.0M8.5 69.9C10.0 62.9 17.9 58.0 25.5 58.1C22.4 64.5 15.6 71.0 8.5 69.9M8.5 69.9L20.4 61.6M9.2 66.6C2.4 65.0 -2.2 57.0 -1.9 49.5C4.3 52.8 10.5 59.7 9.2 66.6M9.2 66.6L1.5 54.7M15.1 51.5C18.5 46.0 26.9 44.3 33.4 46.8C28.7 51.2 20.8 54.7 15.1 51.5M15.1 51.5L27.9 48.2M16.8 48.6C11.5 45.1 10.1 36.8 12.7 30.5C17.0 35.3 20.1 43.1 16.8 48.6M16.8 48.6L13.9 35.9M28.2 35.4C32.7 31.6 40.4 32.5 45.3 36.4C40.0 39.0 32.2 39.7 28.2 35.4M28.2 35.4L40.2 36.1M31.0 32.9C27.4 28.4 28.3 20.9 32.3 16.1C34.7 21.4 35.4 29.0 31.0 32.9M31.0 32.9L31.9 21.2M47.8 21.6C52.6 19.2 59.1 21.5 62.6 26.0C57.4 27.2 50.4 26.2 47.8 21.6M47.8 21.6L58.1 24.7M51.8 19.5C49.4 14.8 51.8 8.4 56.2 5.0C57.3 10.1 56.3 16.9 51.8 19.5M51.8 19.5L54.9 9.4M74.0 10.0C76.2 6.0 82.1 4.3 86.9 5.4C83.7 8.8 78.2 11.7 74.0 10.0M74.0 10.0L83.0 6.8"/></symbol></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="15.2" r="7.4"/><circle cx="12" cy="15.2" r="5.7"/><path d="M8.3 4.3 10 2h4l1.7 2.3L12 8.4zM8.3 4.3h7.4M10 2l2 6.2L14 2"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M18.3 15.5V21a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h10.5l3.8 3.8v2.4M14.5 2v3.8h3.8M6 8.6h7M6 11.4h6M6 14.2h4M6 19c1.5-2.6 2.3-2.6 2.2-1.200s1.300.7 2-.2 1.300 1 3 .5M13.500 17.500l1-3.200 6-6.300 1.900 1.700-5.800 6.400z"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5.500C9.500 3.800 6.300 3.600 3.200 4v14c3.100-.4 6.300-.2 8.800 1.600 2.500-1.800 5.700-2 8.800-1.600V4c-3.100-.4-6.300-.2-8.800 1.500zM12 5.500v14M3.200 6H1.200v14.400h9.300l1.500.8 1.500-.8h9.300V6h-2"/></symbol><symbol id="i-bank" viewBox="0 0 24 24"><path d="M12 1.800 22 7.300v1.500H2V7.300zM3.300 8.800v1.500h17.400V8.800M4.500 10.300v8.200M7 10.300v8.200M9.500 10.300v8.200M14.500 10.300v8.200M17 10.300v8.200M19.500 10.300v8.200M3.300 18.500h17.400v1.700H3.300zM2 20.200h20V22H2z"/></symbol><symbol id="i-plane" viewBox="0 0 24 24"><path d="M21.700 2.300c-1.100-1.100-2.800-.7-3.900.4l-4 4L4.300 4.400 2.500 6.200l7.700 4.200-4 4.200-3-.4-1.400 1.400 3.700 2.200 2.600 4 1.300-1.300-.3-3.300 4.200-4 4.200 7.700 1.800-1.800-2.200-9.500 4-4c1.100-1 1.600-2.300.6-3.300z"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path fill="#f1dcc0" d="M9 7C4.500 10 2.500 14 2.800 17.500 3 20.500 5 22 8 22h8c3 0 5-1.500 5.200-4.500.3-3.500-1.700-7.500-6.200-10.500z"/><path fill="#f1dcc0" d="M9 7 7.300 3l2.600.8L12 2.500l2.100 1.300 2.600-.8L15 7z"/><path d="M14 12.300c-.4-.7-1.100-1-2-1-1.200 0-2.100.6-2.100 1.700 0 2.500 4.300 1.200 4.300 3.700 0 1.100-1 1.700-2.200 1.700-1.100 0-1.900-.4-2.300-1.200M12 10v9.700"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="2.500" y="3.800" width="19" height="18.200" rx="3"/><path d="M2.500 8.800h19M7 1.800v4M17 1.800v4"/><path stroke-width="1.900" d="M12 13h.01M15.500 13h.01M8.500 13h.01M8.500 17h.01M12 17h.01"/></symbol><symbol id="i-wand" viewBox="0 0 24 24"><path d="m2.300 19.800 13.500-15 3.200 3-13.500 15zM12.800 8.100l3.200 3M14.300 6.500l3.200 3"/><path fill="currentColor" stroke="none" d="m6 3 .9 2.600 2.600.9-2.600.9L6 10l-.9-2.600-2.600-.9 2.600-.9zM19.500 14.500l.8 2.200 2.200.8-2.200.8-.8 2.200-.8-2.200-2.200-.8 2.200-.8z"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><rect x="3.500" y="3.800" width="17" height="18.200" rx="2.500"/><path d="M7 1.800v4M10.300 1.800v4M13.700 1.800v4M17 1.800v4M7.500 10h9M7.500 13.500h9M7.500 17h5"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path fill="currentColor" stroke-linejoin="round" d="M12 2 1.500 11.200h2.600V21a1 1 0 0 0 1 1h13.800a1 1 0 0 0 1-1v-9.800h2.600zM9.700 15h4.600v4.800H9.700z" fill-rule="evenodd"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><rect x="2.500" y="3.800" width="19" height="18.200" rx="2.500"/><path d="M2.500 8.800h19M7 1.800v4M17 1.800v4M8.300 15.200l2.700 2.600 5-5.200"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.300"/><path d="M15 8.700c-.5-1.200-1.600-1.800-3-1.800-1.700 0-3 .9-3 2.500 0 3.500 6.200 1.700 6.200 5.200 0 1.600-1.400 2.500-3.200 2.500-1.500 0-2.800-.7-3.300-2M12 5v14"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><rect x="1.800" y="7.300" width="20.400" height="4.300" rx=".8"/><path d="M3.400 11.600V21a1 1 0 0 0 1 1h15.200a1 1 0 0 0 1-1v-9.400M12 7.300V22M12 7.300C9 7.300 6 6 6.500 3.800 7 1.500 11 1.800 12 7.300c1-5.500 5-5.800 5.500-3.500C18 6 15 7.300 12 7.300z"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.700"/><path d="M10 1.800h4l.7 3 2 1.200 3-1 2 3.500-2.300 2.100v2.800l2.300 2.100-2 3.500-3-1-2 1.200-.7 3h-4l-.7-3-2-1.200-3 1-2-3.500 2.300-2.100v-2.800L2.300 8.500l2-3.500 3 1 2-1.200z"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21.500h18M5.500 18v-6M12 18V4M18.500 18V9"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21.500h4M8.700 15.500C6.800 14.200 5.700 12 5.700 9.500a6.300 6.300 0 0 1 12.600 0c0 2.500-1.100 4.700-3 6z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2.500"/></symbol><symbol id="i-case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2.500"/><path d="M8 7V3.500h8V7M7 7v14M17 7v14"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4.500 7.500 12l7.500 7.500"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3.500 6h17M9 6V3h6v3M5.500 6l1 15.500h11l1-15.500M10 10.500v7M14 10.500v7"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M2 7.500h20v4H2zM3.500 11.500h17V21a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1zM12 20c-2.700-1.700-4-3-4-4.500 0-2 2.700-2.700 4-.7 1.300-2 4-1.300 4 .7 0 1.500-1.300 2.800-4 4.500zM12 7.500C9 7.500 7 6 7.500 4 8 2 11 2.500 12 7.500c1-5 4-5.500 4.500-3.500.5 2-1.500 3.500-4.500 3.500z"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19zM14 6.500 17.500 10"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="sprig" viewBox="0 0 90 90"><path d="M8.0 74.0Q12.0 32.0 74.0 10.0Q12.0 32.0 8.0 74.0M8.5 69.9C10.0 62.9 17.9 58.0 25.5 58.1C22.4 64.5 15.6 71.0 8.5 69.9M8.5 69.9L20.4 61.6M9.2 66.6C2.4 65.0 -2.2 57.0 -1.9 49.5C4.3 52.8 10.5 59.7 9.2 66.6M9.2 66.6L1.5 54.7M15.1 51.5C18.5 46.0 26.9 44.3 33.4 46.8C28.7 51.2 20.8 54.7 15.1 51.5M15.1 51.5L27.9 48.2M16.8 48.6C11.5 45.1 10.1 36.8 12.7 30.5C17.0 35.3 20.1 43.1 16.8 48.6M16.8 48.6L13.9 35.9M28.2 35.4C32.7 31.6 40.4 32.5 45.3 36.4C40.0 39.0 32.2 39.7 28.2 35.4M28.2 35.4L40.2 36.1M31.0 32.9C27.4 28.4 28.3 20.9 32.3 16.1C34.7 21.4 35.4 29.0 31.0 32.9M31.0 32.9L31.9 21.2M47.8 21.6C52.6 19.2 59.1 21.5 62.6 26.0C57.4 27.2 50.4 26.2 47.8 21.6M47.8 21.6L58.1 24.7M51.8 19.5C49.4 14.8 51.8 8.4 56.2 5.0C57.3 10.1 56.3 16.9 51.8 19.5M51.8 19.5L54.9 9.4M74.0 10.0C76.2 6.0 82.1 4.3 86.9 5.4C83.7 8.8 78.2 11.7 74.0 10.0M74.0 10.0L83.0 6.8"/></symbol></svg>
   <div class="stage"><div class="app">
     <div id="scroll"><div class="paper">
     <div class="fl tl"></div><div class="fl tr"></div><div class="fl br"></div>
@@ -168,6 +185,7 @@
       </div>
       <div class="cat-row">
         <button class="cat" onclick="showPage('lamaran')"><span class="circle" style="--c:#e9e6f0"><svg class="sp a"><use href="#sprig"/></svg><svg class="sp b"><use href="#sprig"/></svg><svg class="i " aria-hidden="true"><use href="#i-ring"/></svg></span>Lamaran</button>
+        <button class="cat" onclick="showPage('seserahan')"><span class="circle" style="--c:#fbf0cf"><svg class="sp a"><use href="#sprig"/></svg><svg class="sp b"><use href="#sprig"/></svg><svg class="i " aria-hidden="true"><use href="#i-box"/></svg></span>Seserahan</button>
         <button class="cat" onclick="showPage('kua')"><span class="circle" style="--c:#dcebdc"><svg class="sp a"><use href="#sprig"/></svg><svg class="sp b"><use href="#sprig"/></svg><svg class="i " aria-hidden="true"><use href="#i-doc"/></svg></span>KUA</button>
         <button class="cat" onclick="showPage('pengajian')"><span class="circle" style="--c:#fbe8d2"><svg class="sp a"><use href="#sprig"/></svg><svg class="sp b"><use href="#sprig"/></svg><svg class="i " aria-hidden="true"><use href="#i-book"/></svg></span>Pengajian</button>
         <button class="cat" onclick="showPage('resepsi')"><span class="circle" style="--c:#f0deec"><svg class="sp a"><use href="#sprig"/></svg><svg class="sp b"><use href="#sprig"/></svg><svg class="i " aria-hidden="true"><use href="#i-bank"/></svg></span>Resepsi</button>
@@ -181,7 +199,7 @@
         <div class="bar-row"><div class="bar-bg"><div id="home-bar" class="bar-fill" style="width:0%"></div></div><div class="bar-pct" id="home-bar-pct">0%</div></div>
       </div>
       <div class="glass-card h-agenda">
-        <div class="card-head"><h3><svg class="i " aria-hidden="true"><use href="#i-cal"/></svg>Agenda Terdekat</h3></div>
+        <div class="card-head"><h3><svg class="i " aria-hidden="true"><use href="#i-cal"/></svg>Agenda Terdekat</h3><button class="link-pill" onclick="showPage('agenda')">Kelola <svg class="i " aria-hidden="true"><use href="#i-next"/></svg></button></div>
         <div id="home-agenda"></div>
       </div>
       <div class="glass-card quick">
@@ -194,12 +212,35 @@
     <div id="page-lamaran" class="content hidden">
       <div class="banner">H-30 Menuju Lamaran · Pertemuan Keluarga</div>
       <div class="glass-card">
-        <div class="card-head"><h3><svg class="i " aria-hidden="true"><use href="#i-ring"/></svg>Daftar Persiapan Lamaran</h3></div>
+        <div class="card-head"><h3><svg class="i " aria-hidden="true"><use href="#i-ring"/></svg>Persiapan Lamaran</h3><button class="link-pill" onclick="showPage('seserahan')">Seserahan <svg class="i " aria-hidden="true"><use href="#i-next"/></svg></button></div>
         <div id="list-lamaran"></div>
       </div>
       <div class="glass-card">
         <div class="card-head"><h3><svg class="i " aria-hidden="true"><use href="#i-doc"/></svg>Catatan Keluarga</h3></div>
         <p style="font-size:1.56rem; color:var(--muted); line-height:1.5;">Siapkan MC dari masing-masing keluarga dan pastikan jumlah tamu inti sudah final.</p>
+      </div>
+    </div>
+
+    <!-- SESERAHAN -->
+    <div id="page-seserahan" class="content hidden">
+      <div class="glass-card">
+        <div class="card-head"><h3><svg class="i " aria-hidden="true"><use href="#i-chart"/></svg>Progres Seserahan</h3></div>
+        <div class="budget-big" id="s-done"></div>
+        <div class="budget-sub" id="s-total"></div>
+        <div class="bar-row"><div class="bar-bg"><div id="s-bar" class="bar-fill" style="width:0%"></div></div><div class="bar-pct" id="s-pct">0%</div></div>
+      </div>
+      <div class="glass-card">
+        <div class="card-head"><h3><svg class="i " aria-hidden="true"><use href="#i-box"/></svg>List Seserahan</h3></div>
+        <p style="font-size:1.45rem; color:var(--muted);">Ketuk status untuk mengubah: Belum → Dibeli → Dikemas</p>
+        <div id="list-seserahan"></div>
+      </div>
+    </div>
+
+    <!-- AGENDA -->
+    <div id="page-agenda" class="content hidden">
+      <div class="glass-card">
+        <div class="card-head"><h3><svg class="i " aria-hidden="true"><use href="#i-cal"/></svg>Agenda Terdekat</h3></div>
+        <div id="list-agenda"></div>
       </div>
     </div>
 
@@ -228,10 +269,7 @@
     <div id="page-pengajian" class="content hidden">
       <div class="glass-card">
         <div class="card-head"><h3><svg class="i " aria-hidden="true"><use href="#i-clock"/></svg>Rundown Acara</h3></div>
-        <div class="time-row"><b>08.30</b><span>Sambutan</span></div>
-        <div class="time-row"><b>09.00</b><span>Pembacaan Ayat Suci &amp; Shalawat</span></div>
-        <div class="time-row"><b>09.30</b><span>Tausiyah &amp; Doa</span></div>
-        <div class="time-row"><b>10.15</b><span>Sungkeman &amp; Doa Restu</span></div>
+        <div id="list-rundown"></div>
       </div>
       <div class="glass-card">
         <div class="card-head"><h3><svg class="i " aria-hidden="true"><use href="#i-book"/></svg>Vendor &amp; Perlengkapan</h3></div>
@@ -264,9 +302,7 @@
     <div id="page-honeymoon" class="content hidden">
       <div class="glass-card">
         <div class="card-head"><h3><svg class="i " aria-hidden="true"><use href="#i-plane"/></svg>Itinerary Harian</h3></div>
-        <div class="time-row"><b>Day 1</b><span>Check-in &amp; Sunset Dinner</span></div>
-        <div class="time-row"><b>Day 2</b><span>Island Hopping &amp; Snorkeling</span></div>
-        <div class="time-row"><b>Day 3</b><span>Spa &amp; Romantic Dinner</span></div>
+        <div id="list-itinerary"></div>
       </div>
       <div class="glass-card">
         <div class="card-head"><h3><svg class="i " aria-hidden="true"><use href="#i-case"/></svg>Packing List</h3></div>
@@ -294,35 +330,6 @@
         <p style="font-size:1.38rem; color:var(--muted); margin-bottom:6px;">Ketuk status untuk mengubah: Pending → DP 50% → Lunas</p>
         <div id="budget-list"></div>
       </div>
-
-      <div class="glass-card">
-        <div class="card-head"><h3>+ Tambah Item Anggaran</h3></div>
-        <div class="form-group">
-          <label for="new-b-name">Nama Item / Vendor</label><input type="text" id="new-b-name" placeholder="Contoh: Dokumentasi / Cincin">
-        </div>
-        <div class="quick-row" style="margin-bottom:0;">
-          <div class="form-group">
-            <label for="new-b-cat">Kategori</label><select id="new-b-cat">
-              <option value="Resepsi">Resepsi</option>
-              <option value="Lamaran">Lamaran</option>
-              <option value="KUA">KUA</option>
-              <option value="Pengajian">Pengajian</option>
-              <option value="Honeymoon">Honeymoon</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="new-b-status">Status</label><select id="new-b-status">
-              <option value="Pending">Pending</option>
-              <option value="DP 50%">DP 50%</option>
-              <option value="Lunas">Lunas</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="new-b-amount">Nominal (Rp)</label><input type="number" id="new-b-amount" placeholder="Contoh: 15000000">
-        </div>
-        <button class="btn" onclick="addBudgetItem()">Simpan Item</button>
-      </div>
     </div>
 
     <!-- 8. PENGATURAN -->
@@ -341,6 +348,7 @@
     </div>
 
     </div></div>
+    <div id="sheet" class="hidden"></div>
     <div id="toast" role="status"></div>
     <!-- Bottom Navigation -->
     <nav class="bottom-nav">
@@ -392,7 +400,20 @@
         { text: "Tiket Pesawat", done: true },
         { text: "Pakaian Santai", done: false },
         { text: "Obat Pribadi", done: false }
-      ]
+      ],
+      rundown: [
+        { time: "08.30", text: "Sambutan" },
+        { time: "09.00", text: "Pembacaan Ayat Suci & Shalawat" },
+        { time: "09.30", text: "Tausiyah & Doa" },
+        { time: "10.15", text: "Sungkeman & Doa Restu" }
+      ],
+      itinerary: [
+        { time: "Day 1", text: "Check-in & Sunset Dinner" },
+        { time: "Day 2", text: "Island Hopping & Snorkeling" },
+        { time: "Day 3", text: "Spa & Romantic Dinner" }
+      ],
+      seserahan: ["Alat Salat & Al-Qur'an", "Busana", "Tas", "Sepatu / Sandal", "Skincare", "Make Up", "Parfum", "Perlengkapan Mandi", "Perhiasan / Cincin", "Kue & Buah"]
+        .map(text => ({ text, note: "", amount: 0, status: "Belum" }))
     };
 
     const defaultBudgets = [
@@ -411,6 +432,8 @@
     const pageMeta = {
       home: { title: "MyPlan Wedding", sub: "" },
       lamaran: { title: "Lamaran", sub: "Persiapan & Seserahan" },
+      seserahan: { title: "Seserahan", sub: "Barang, Harga & Status" },
+      agenda: { title: "Agenda", sub: "Kelola Agenda Terdekat" },
       kua: { title: "Administrasi KUA", sub: "Berkas & Dokumen Akad" },
       pengajian: { title: "Pengajian", sub: "Rundown & Perlengkapan" },
       resepsi: { title: "Resepsi", sub: "Anggaran, Checklist & Tamu" },
@@ -419,7 +442,9 @@
       settings: { title: "Pengaturan", sub: "Target Budget & Tanggal" }
     };
 
-    let state = JSON.parse(localStorage.getItem('myplan_romantic_v1')) || defaultChecklist;
+    let state = JSON.parse(localStorage.getItem('myplan_romantic_v1')) || {};
+    // data lama di browser tetap dipakai; daftar baru diisi contoh
+    for (const k in defaultChecklist) if (!Array.isArray(state[k])) state[k] = defaultChecklist[k];
     let budgets = JSON.parse(localStorage.getItem('myplan_romantic_budgets_v1')) || defaultBudgets;
     let settings = JSON.parse(localStorage.getItem('myplan_romantic_settings_v1')) || defaultSettings;
 
@@ -460,25 +485,118 @@
       localStorage.setItem('myplan_romantic_settings_v1', JSON.stringify(settings));
     }
 
-    function renderList(elId, key, rightCheckbox) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      el.innerHTML = '';
-      state[key].forEach((item, idx) => {
-        const label = document.createElement('label');
-        label.className = (rightCheckbox ? 'check-row right' : 'check-row') + (item.done ? ' done' : '');
-        if (rightCheckbox) {
-          label.innerHTML = `<span>${esc(item.text)}</span><input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleCheck('${key}', ${idx})">`;
-        } else {
-          label.innerHTML = `<input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleCheck('${key}', ${idx})"><span>${esc(item.text)}</span>`;
+    const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+    const actions = (key, idx, name) => `
+      <button class="act" onclick="openSheet('${key}', ${idx})" aria-label="Edit: ${esc(name)}">${icon('pen')}</button>
+      <button class="act del" onclick="removeItem('${key}', ${idx})" aria-label="Hapus: ${esc(name)}">${icon('trash')}</button>`;
+    const addButton = key => `<button class="add" onclick="openSheet('${key}')">${icon('plus')}Tambah ${LISTS[key].label}</button>`;
+    const emptyNote = '<p class="empty">Belum ada isi.</p>';
+
+    // Isi formulir tiap daftar: [kunci, label, jenis, contoh]
+    const LISTS = {
+      agenda: { label: 'agenda', fields: [['text', 'Agenda', 'text', 'Contoh: Fitting kebaya']] },
+      lamaran: { label: 'persiapan', fields: [['text', 'Persiapan', 'text', 'Contoh: Booking MUA']] },
+      kua: { label: 'dokumen', fields: [['text', 'Dokumen', 'text', 'Contoh: Fotokopi KK']] },
+      pengajian: { label: 'perlengkapan', fields: [['text', 'Vendor / perlengkapan', 'text', 'Contoh: Sound system']] },
+      resepsi: { label: 'checklist', fields: [['text', 'Checklist', 'text', 'Contoh: Test food']] },
+      honeymoon: { label: 'barang', fields: [['text', 'Barang', 'text', 'Contoh: Sunscreen']] },
+      rundown: { label: 'acara', timed: true, fields: [['time', 'Jam', 'text', 'Contoh: 08.30'], ['text', 'Acara', 'text', 'Contoh: Ramah tamah']] },
+      itinerary: { label: 'kegiatan', timed: true, fields: [['time', 'Hari', 'text', 'Contoh: Day 4'], ['text', 'Kegiatan', 'text', 'Contoh: Belanja oleh-oleh']] },
+      seserahan: { label: 'seserahan', fields: [['text', 'Nama barang', 'text', 'Contoh: Tas'], ['note', 'Catatan (merek, ukuran, warna)', 'optional', 'Contoh: Ukuran 38, warna krem'], ['amount', 'Harga (Rp)', 'number', 'Contoh: 350000'], ['status', 'Status', ['Belum', 'Dibeli', 'Dikemas']]] },
+      budget: { label: 'item anggaran', fields: [['name', 'Nama item / vendor', 'text', 'Contoh: Dokumentasi'], ['amount', 'Nominal (Rp)', 'number', 'Contoh: 15000000'], ['cat', 'Kategori', ['Resepsi', 'Lamaran', 'KUA', 'Pengajian', 'Honeymoon']], ['status', 'Status', ['Pending', 'DP 50%', 'Lunas']]] }
+    };
+    const listOf = key => key === 'budget' ? budgets : state[key];
+    function refresh() { saveAll(); renderChecklists(); renderBudgets(); }
+
+    let sheet = null;
+    function openSheet(key, idx) {
+      const editing = idx !== undefined, item = editing ? listOf(key)[idx] : {};
+      sheet = { key, item: editing ? item : null, from: document.activeElement };
+      const el = document.getElementById('sheet');
+      el.innerHTML = `<form role="dialog" aria-modal="true" aria-labelledby="sheet-title" novalidate>
+        <h2 id="sheet-title">${editing ? 'Edit' : 'Tambah'} ${LISTS[key].label}</h2>
+        ${LISTS[key].fields.map(([k, label, type, hint]) => `<div class="form-group"><label for="f-${k}">${label}</label>${
+          Array.isArray(type)
+            ? `<select id="f-${k}">${type.map(o => `<option${o === item[k] ? ' selected' : ''}>${o}</option>`).join('')}</select>`
+            : `<input id="f-${k}" type="${type === 'number' ? 'number' : 'text'}" ${type === 'number' ? 'inputmode="numeric" min="0"' : 'maxlength="120"'} autocomplete="off" placeholder="${hint}" value="${esc(item[k] || '')}">`}</div>`).join('')}
+        <p class="err" role="alert"></p>
+        <div class="btns"><button type="button" class="btn secondary" onclick="closeSheet()">Batal</button><button class="btn">Simpan</button></div>
+      </form>`;
+      el.classList.remove('hidden');
+      el.querySelector('form').onsubmit = saveSheet;
+      el.querySelector('input').focus();
+    }
+    function closeSheet() {
+      document.getElementById('sheet').classList.add('hidden');
+      if (sheet && sheet.from && sheet.from.isConnected) sheet.from.focus({ preventScroll: true });
+      sheet = null;
+    }
+    function saveSheet(e) {
+      e.preventDefault();
+      const { key, item } = sheet, data = {};
+      for (const [k, label, type] of LISTS[key].fields) {
+        const input = document.getElementById('f-' + k);
+        const v = input.value.trim();
+        const missing = type === 'text' && !v || key === 'budget' && type === 'number' && !(Number(v) > 0);
+        if (missing || Number(v) < 0) {
+          document.querySelector('#sheet .err').textContent = missing ? `${label} belum diisi.` : `${label} tidak boleh minus.`;
+          input.focus();
+          return;
         }
-        el.appendChild(label);
-      });
+        data[k] = type === 'number' ? Number(v) : v;
+      }
+      if (item) Object.assign(item, data);
+      else listOf(key).push(LISTS[key].timed || data.status ? data : { ...data, done: false });
+      sortTimed(key);
+      closeSheet();
+      refresh();
+      toast(item ? 'Perubahan disimpan' : 'Berhasil ditambahkan');
+    }
+    function sortTimed(key) {
+      if (LISTS[key].timed) state[key].sort((a, b) => a.time.replace(':', '.').localeCompare(b.time.replace(':', '.'), 'id', { numeric: true }));
+    }
+    function removeItem(key, idx) {
+      const list = listOf(key), [gone] = list.splice(idx, 1);
+      refresh();
+      toast(`"${gone.text || gone.name}" dihapus`, () => { list.splice(idx, 0, gone); sortTimed(key); refresh(); });
+    }
+    document.getElementById('sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet) closeSheet(); });
+
+    function renderHomeAgenda() {
+      document.getElementById('home-agenda').innerHTML = state.agenda.map((item, idx) =>
+        `<label class="check-row right${item.done ? ' done' : ''}"><span>${esc(item.text)}</span><input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleCheck('agenda', ${idx})"></label>`).join('') || emptyNote;
+    }
+    function renderList(key) {
+      document.getElementById('list-' + key).innerHTML = (state[key].map((item, idx) => LISTS[key].timed
+        ? `<div class="li"><div class="time-row"><b>${esc(item.time)}</b><span>${esc(item.text)}</span></div>${actions(key, idx, item.text)}</div>`
+        : `<div class="li plain"><label class="check-row${item.done ? ' done' : ''}"><input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleCheck('${key}', ${idx})"><span>${esc(item.text)}</span></label>${actions(key, idx, item.text)}</div>`
+      ).join('') || emptyNote) + addButton(key);
+    }
+    function renderSeserahan() {
+      const list = state.seserahan, ready = list.filter(i => i.status !== 'Belum').length;
+      const sum = l => l.reduce((n, i) => n + Number(i.amount || 0), 0);
+      const pct = list.length ? Math.round(ready / list.length * 100) : 0;
+      document.getElementById('s-done').innerText = `${ready} dari ${list.length} sudah dibeli`;
+      document.getElementById('s-total').innerText = `Total harga: ${formatRp(sum(list))} · Belum dibeli: ${formatRp(sum(list.filter(i => i.status === 'Belum')))}`;
+      document.getElementById('s-bar').style.width = pct + '%';
+      document.getElementById('s-pct').innerText = pct + '%';
+      document.getElementById('list-seserahan').innerHTML = (list.map((i, idx) => `<div class="budget-item">
+          <div><strong>${esc(i.text)}</strong>${i.note ? `<small>${esc(i.note)}</small>` : ''}</div>
+          <div class="budget-right">${i.amount ? `<span class="budget-amount">${formatRp(i.amount)}</span>` : ''}
+            <button class="status-badge ${{ Dibeli: 'dp', Dikemas: 'lunas' }[i.status] || ''}" onclick="cycleSeserahan(${idx})">${esc(i.status)}</button>${actions('seserahan', idx, i.text)}</div>
+        </div>`).join('') || emptyNote) + addButton('seserahan');
+    }
+    function cycleSeserahan(idx) {
+      const order = ['Belum', 'Dibeli', 'Dikemas'], item = state.seserahan[idx];
+      item.status = order[(order.indexOf(item.status) + 1) % 3];
+      refresh();
     }
 
     function renderChecklists() {
-      renderList('home-agenda', 'agenda', true);
-      ['lamaran', 'kua', 'pengajian', 'resepsi', 'honeymoon'].forEach(k => renderList('list-' + k, k, false));
+      renderHomeAgenda();
+      ['agenda', 'lamaran', 'kua', 'pengajian', 'resepsi', 'honeymoon', 'rundown', 'itinerary'].forEach(renderList);
+      renderSeserahan();
 
       let total = 0, done = 0;
       ['lamaran', 'kua', 'pengajian', 'resepsi', 'honeymoon'].forEach(k => {
@@ -492,7 +610,7 @@
       document.getElementById('hero-ring').style.opacity = pct ? 1 : 0;
 
       const kuaDone = state.kua.filter(i => i.done).length;
-      const kuaPct = Math.round((kuaDone / state.kua.length) * 100);
+      const kuaPct = state.kua.length ? Math.round((kuaDone / state.kua.length) * 100) : 0;
       document.getElementById('kua-status').innerText = `${kuaDone} dari ${state.kua.length} dokumen selesai`;
       document.getElementById('kua-bar').style.width = kuaPct + '%';
       document.getElementById('kua-pct').innerText = kuaPct + '%';
@@ -524,16 +642,17 @@
         row.innerHTML = `
           <div>
             <strong>${esc(b.name)}</strong>
-            <small>${b.cat}</small>
+            <small>${esc(b.cat)}</small>
           </div>
           <div class="budget-right">
             <span class="budget-amount">${formatRp(b.amount)}</span>
             <button class="status-badge ${cls}" onclick="cycleStatus(${idx})">${b.status}</button>
-            <button class="del-btn" onclick="deleteBudget(${idx})" aria-label="Hapus item"><svg class="i " aria-hidden="true"><use href="#i-trash"/></svg></button>
+            ${actions('budget', idx, b.name)}
           </div>
         `;
         listEl.appendChild(row);
       });
+      listEl.insertAdjacentHTML('beforeend', (budgets.length ? '' : emptyNote) + addButton('budget'));
 
       const target = Number(settings.targetBudget) || 1;
       const pct = Math.min(100, Math.round((paid / target) * 100));
@@ -567,26 +686,6 @@
       renderBudgets();
     }
 
-    function addBudgetItem() {
-      const name = document.getElementById('new-b-name').value.trim();
-      const cat = document.getElementById('new-b-cat').value;
-      const status = document.getElementById('new-b-status').value;
-      const amount = Number(document.getElementById('new-b-amount').value);
-      if (!name || !amount) return toast('Isi nama item dan nominal terlebih dahulu.');
-      budgets.push({ name, cat, amount, status });
-      document.getElementById('new-b-name').value = '';
-      document.getElementById('new-b-amount').value = '';
-      saveAll();
-      renderBudgets();
-    }
-
-    function deleteBudget(idx) {
-      const [gone] = budgets.splice(idx, 1);
-      saveAll();
-      renderBudgets();
-      toast('Item dihapus', () => { budgets.splice(idx, 0, gone); saveAll(); renderBudgets(); });
-    }
-
     function saveSettings() {
       const t = Number(document.getElementById('set-target-budget').value);
       const d = document.getElementById('set-wedding-date').value;
@@ -600,6 +699,7 @@
     }
 
     function showPage(name) {
+      if (sheet) closeSheet();
       document.querySelectorAll('.content').forEach(el => el.classList.add('hidden'));
       document.getElementById('page-' + name).classList.remove('hidden');
 
