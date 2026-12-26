@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyPlan Wedding - Soft Botanical</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FDFBF7;
+      --baby-blue: #BCE3F2;
+      --baby-blue-dark: #8CC4DB;
+      --butter-yellow: #FFF5C4;
+      --butter-dark: #E8D47A;
+      --botanical-green: #A3B18A;
+      --navy-ink: #363C4A;
+      --muted: #7A8291;
+      --border: #E6E2D8;
+      --card-bg: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #EFECE6;
+      color: var(--navy-ink);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 414px;
+      background-color: var(--bg-cream);
+      min-height: 100vh;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(54, 60, 74, 0.1);
+      padding-bottom: 85px;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      padding: 28px 20px 18px;
+      background: linear-gradient(180deg, #F2F9FC 0%, var(--bg-cream) 100%);
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: var(--navy-ink);
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .leaf-accent {
+      color: var(--botanical-green);
+      font-size: 14px;
+      letter-spacing: 3px;
+      margin-bottom: 4px;
+    }
+
+    /* Content Wrapper */
+    .content { padding: 18px 20px; }
+
+    /* Hero Progress Card */
+    .hero-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(54, 60, 74, 0.05);
+    }
+
+    .wreath-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 4px solid var(--baby-blue);
+      outline: 2px dashed var(--botanical-green);
+      outline-offset: 4px;
+      margin-bottom: 12px;
+      background-color: #FAFDFE;
+    }
+
+    .wreath-badge .percent {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--navy-ink);
+    }
+
+    .wreath-badge .label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .countdown-pill {
+      display: inline-block;
+      background-color: var(--butter-yellow);
+      border: 1px solid var(--butter-dark);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #6B5714;
+    }
+
+    /* Category Grid on Home */
+    .section-title {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin: 16px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .cat-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cat-btn:hover, .cat-btn.active {
+      background: var(--baby-blue);
+      border-color: var(--baby-blue-dark);
+      transform: translateY(-2px);
+    }
+
+    .cat-btn .icon { font-size: 20px; display: block; margin-bottom: 4px; }
+    .cat-btn .name { font-size: 10px; font-weight: 700; color: var(--navy-ink); }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(54, 60, 74, 0.04);
+    }
+
+    .card.yellow {
+      background: var(--butter-yellow);
+      border-color: var(--butter-dark);
+    }
+
+    .card.blue {
+      background: #EDF7FB;
+      border-color: var(--baby-blue-dark);
+    }
+
+    .card h3 {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: var(--navy-ink);
+    }
+
+    /* Checklist Items */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px dashed #ECE9E2;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .checklist-item:last-child { border-bottom: none; }
+
+    .checklist-item input[type="checkbox"] {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      border: 2px solid var(--baby-blue-dark);
+      border-radius: 5px;
+      background: #fff;
+      cursor: pointer;
+      position: relative;
+      margin-top: 2px;
+    }
+
+    .checklist-item input[type="checkbox"]:checked {
+      background: var(--baby-blue);
+      border-color: var(--baby-blue-dark);
+    }
+
+    .checklist-item input[type="checkbox"]:checked::after {
+      content: "✓";
+      position: absolute;
+      top: -2px;
+      left: 3px;
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--navy-ink);
+    }
+
+    .checklist-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Progress Bar inside Category */
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #EAE6DF;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--baby-blue-dark);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: var(--navy-ink);
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 414px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0 14px;
+      z-index: 10;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      text-align: center;
+      font-family: 'Nunito', sans-serif;
+      font-size: 11px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .nav-item .icon { font-size: 18px; display: block; margin-bottom: 2px; }
+    .nav-item.active { color: var(--navy-ink); font-weight: 700; }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <div class="header">
+      <div class="leaf-accent">🌿 ✿ 🌿</div>
+      <h1>MyPlan Wedding</h1>
+      <p>Soft Botanical Wedding Journal</p>
+    </div>
+
+    <!-- HOME SCREEN -->
+    <div id="home-screen" class="content">
+      <div class="hero-card">
+        <div class="wreath-badge">
+          <div class="percent" id="total-percent">0%</div>
+          <div class="label">Terencana</div>
+        </div><br>
+        <div class="countdown-pill">✨ H-124 Menuju Hari Bahagia</div>
+      </div>
+
+      <div class="section-title">📂 Pilih Kategori</div>
+      <div class="category-grid">
+        <div class="cat-btn" onclick="openCategory('lamaran')">
+          <span class="icon">💍</span><span class="name">Lamaran</span>
+        </div>
+        <div class="cat-btn" onclick="openCategory('kua')">
+          <span class="icon">📝</span><span class="name">KUA</span>
+        </div>
+        <div class="cat-btn" onclick="openCategory('pengajian')">
+          <span class="icon">📖</span><span class="name">Pengajian</span>
+        </div>
+        <div class="cat-btn" onclick="openCategory('resepsi')">
+          <span class="icon">🏛️</span><span class="name">Resepsi</span>
+        </div>
+        <div class="cat-btn" onclick="openCategory('honeymoon')">
+          <span class="icon">✈️</span><span class="name">Honeymoon</span>
+        </div>
+      </div>
+
+      <div class="card yellow">
+        <h3>📌 Ringkasan Anggaran</h3>
+        <p style="font-size: 13px; color: #5C4B12;">Terbayar: <strong>Rp 62.500.000</strong> / Rp 120.000.000</p>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" style="width: 52%; background: #D4B44A;"></div>
+        </div>
+      </div>
+
+      <div class="card blue">
+        <h3>⏰ Agenda Terdekat</h3>
+        <p style="font-size: 13px;">• Fitting kebaya & batik lamaran<br>• Urus surat pengantar RT/RW (KUA)<br>• Konfirmasi cetak buku Yasin</p>
+      </div>
+    </div>
+
+    <!-- CATEGORY DETAIL SCREEN -->
+    <div id="category-screen" class="content hidden">
+      <button class="back-btn" onclick="showHome()">← Kembali ke Beranda</button>
+      <div class="card blue">
+        <h3 id="cat-title" style="font-size: 18px; margin-bottom: 4px;">Kategori</h3>
+        <p id="cat-subtitle" style="font-size: 12px; color: var(--muted);"></p>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="cat-progress-fill" style="width: 0%;"></div>
+        </div>
+        <p id="cat-progress-text" style="font-size: 11px; margin-top: 6px; font-weight: 700;"></p>
+      </div>
+
+      <div class="card" id="cat-checklist"></div>
+
+      <div class="card yellow">
+        <h3>🌿 Catatan Penting</h3>
+        <p id="cat-note" style="font-size: 13px; color: #5C4B12;"></p>
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <div class="bottom-nav">
+      <button class="nav-item active" onclick="showHome()">
+        <span class="icon">🏠</span>Beranda
+      </button>
+      <button class="nav-item" onclick="openCategory('kua')">
+        <span class="icon">📝</span>KUA
+      </button>
+      <button class="nav-item" onclick="openCategory('resepsi')">
+        <span class="icon">🏛️</span>Resepsi
+      </button>
+      <button class="nav-item" onclick="openCategory('honeymoon')">
+        <span class="icon">✈️</span>Liburan
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const data = {
+      lamaran: {
+        title: "💍 Lamaran",
+        subtitle: "Target: H-30 • Pertemuan dua keluarga & seserahan",
+        note: "Siapkan MC dari masing-masing keluarga dan pastikan jumlah tamu inti sudah final.",
+        items: [
+          { text: "Tentukan tanggal, jam & lokasi acara", done: true },
+          { text: "Sepakati jumlah tamu inti kedua keluarga", done: true },
+          { text: "Siapkan cincin pertunangan & kotaknya", done: false },
+          { text: "Daftar barang & hias kotak seserahan", done: false },
+          { text: "Booking dekorasi backdrop lamaran", done: false },
+          { text: "Booking katering / snack box keluarga", done: false },
+          { text: "Fitting kebaya & batik sarimbit", done: false }
+        ]
+      },
+      kua: {
+        title: "📝 Administrasi KUA",
+        subtitle: "Deadline Berkas: H-30 menuju Akad",
+        note: "Biaya nikah di KUA jam kerja GRATIS. Di luar KUA sebesar Rp 600.000. Bawa berkas asli saat verifikasi.",
+        items: [
+          { text: "Surat Pengantar RT/RW", done: true },
+          { text: "Form N1, N2, N4 dari Kelurahan", done: true },
+          { text: "Fotokopi KTP, KK & Akta Kelahiran", done: true },
+          { text: "Pas foto latar biru 2x3 & 4x6", done: false },
+          { text: "Surat Keterangan Sehat & Imunisasi TT", done: false },
+          { text: "Daftar online melalui SIMKAH", done: false },
+          { text: "Ikuti Bimbingan Perkawinan (Bimwin)", done: false }
+        ]
+      },
+      pengajian: {
+        title: "📖 Pengajian",
+        subtitle: "Doa bersama, tausiyah & sungkeman",
+        note: "Dresscode keluarga: Soft baby blue / krem. Pastikan buku Yasin & souvenir siap H-3.",
+        items: [
+          { text: "Hubungi Ustadz / Penceramah", done: true },
+          { text: "Booking tim hadrah / marawis", done: false },
+          { text: "Cetak buku Yasin & siapkan souvenir", done: false },
+          { text: "Siapkan tenda, karpet & sound system", done: false },
+          { text: "Pesan konsumsi / snack box", done: false },
+          { text: "Siapkan perlengkapan sungkeman", done: false }
+        ]
+      },
+      resepsi: {
+        title: "🏛️ Resepsi",
+        subtitle: "Manajemen vendor, tamu & logistik hari-H",
+        note: "Lakukan technical meeting bersama WO & vendor minimal H-14 sebelum hari acara.",
+        items: [
+          { text: "Booking Venue / Gedung resepsi", done: true },
+          { text: "Booking Wedding Organizer (WO)", done: true },
+          { text: "DP Katering utama & pondokan", done: true },
+          { text: "Dekorasi pelaminan & pencahayaan", done: false },
+          { text: "MUA, busana pengantin & orang tua", done: false },
+          { text: "Fotografi & videografi", done: false },
+          { text: "Finalisasi daftar tamu & sebar undangan", done: false }
+        ]
+      },
+      honeymoon: {
+        title: "✈️ Honeymoon",
+        subtitle: "Tabungan: Rp 10.000.000 / Rp 15.000.000 (67%)",
+        note: "Jangan lupa cek masa berlaku KTP/Paspor dan simpan e-ticket di ponsel.",
+        items: [
+          { text: "Tentukan destinasi & tanggal liburan", done: true },
+          { text: "Pesan tiket pesawat / kereta PP", done: true },
+          { text: "Pesan hotel / vila / resort", done: false },
+          { text: "Susun itinerary harian (3 hari)", done: false },
+          { text: "Packing pakaian santai & obat pribadi", done: false },
+          { text: "Siapkan kamera, charger & power bank", done: false }
+        ]
+      }
+    };
+
+    let currentCat = null;
+
+    function updateTotalProgress() {
+      let total = 0, done = 0;
+      Object.values(data).forEach(cat => {
+        total += cat.items.length;
+        done += cat.items.filter(i => i.done).length;
+      });
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('total-percent').innerText = pct + '%';
+    }
+
+    function openCategory(key) {
+      currentCat = key;
+      const cat = data[key];
+      document.getElementById('home-screen').classList.add('hidden');
+      document.getElementById('category-screen').classList.remove('hidden');
+
+      document.getElementById('cat-title').innerText = cat.title;
+      document.getElementById('cat-subtitle').innerText = cat.subtitle;
+      document.getElementById('cat-note').innerText = cat.note;
+
+      renderChecklist();
+    }
+
+    function renderChecklist() {
+      const cat = data[currentCat];
+      const container = document.getElementById('cat-checklist');
+      container.innerHTML = '<h3>✅ Daftar Checklist</h3>';
+
+      let doneCount = 0;
+      cat.items.forEach((item, idx) => {
+        if (item.done) doneCount++;
+        const label = document.createElement('label');
+        label.className = 'checklist-item' + (item.done ? ' done' : '');
+        label.innerHTML = `
+          <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleItem(${idx})">
+          <span>${item.text}</span>
+        `;
+        container.appendChild(label);
+      });
+
+      const pct = Math.round((doneCount / cat.items.length) * 100);
+      document.getElementById('cat-progress-fill').style.width = pct + '%';
+      document.getElementById('cat-progress-text').innerText = `${doneCount} dari ${cat.items.length} tugas selesai (${pct}%)`;
+      updateTotalProgress();
+    }
+
+    function toggleItem(idx) {
+      data[currentCat].items[idx].done = !data[currentCat].items[idx].done;
+      renderChecklist();
+    }
+
+    function showHome() {
+      document.getElementById('category-screen').classList.add('hidden');
+      document.getElementById('home-screen').classList.remove('hidden');
+      updateTotalProgress();
+    }
+
+    updateTotalProgress();
+  </script>
+</body>
+</html>
